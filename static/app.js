@@ -336,7 +336,7 @@ async function renderBills() {
 }
 
 // Bank link - configurable
-const BANK_URL = 'https://www.tangerine.ca/';
+const BANK_URL = 'https://www.tangerine.ca/app/#/accounts';
 const BANK_NAME = 'Tangerine';
 
 async function renderBalance() {
