@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#059669">
+  <title>remaining</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>remaining</h1>
+      <p class="tagline">what's left to spend</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="bills">Bills</button>
+      <button class="tab" data-tab="balance">Balance</button>
+    </nav>
+
+    <main id="main-content">
+      <!-- Content loaded dynamically -->
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Bill Modal -->
+  <div id="bill-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Add Bill</h2>
+        <button class="modal-close" onclick="closeBillModal()">&times;</button>
+      </div>
+      <form id="bill-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="bill-name">Name</label>
+            <input type="text" id="bill-name" placeholder="Netflix, Rent, etc." required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bill-amount">Amount</label>
+              <input type="number" id="bill-amount" step="0.01" placeholder="0.00" inputmode="decimal" required>
+            </div>
+            <div class="form-group">
+              <label for="bill-due-date">Due Date</label>
+              <input type="date" id="bill-due-date" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bill-recurrence">Recurrence</label>
+            <select id="bill-recurrence">
+              <option value="monthly">Monthly</option>
+              <option value="biweekly">Biweekly</option>
+              <option value="weekly">Weekly</option>
+              <option value="one_time">One-time</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="checkbox-group">
+              <input type="checkbox" id="bill-is-payday">
+              <label for="bill-is-payday">This is my payday</label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeBillModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
