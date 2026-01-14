@@ -335,6 +335,10 @@ async function renderBills() {
   `;
 }
 
+// Bank link - configurable
+const BANK_URL = 'https://www.tangerine.ca/';
+const BANK_NAME = 'Tangerine';
+
 async function renderBalance() {
   const balance = await API.getBalance();
   const container = $('#main-content');
@@ -343,6 +347,14 @@ async function renderBalance() {
     <div class="panel slide-in">
       <div class="panel-header">
         <span class="panel-title">Update Balance</span>
+        <a href="${BANK_URL}" target="_blank" rel="noopener" class="bank-link">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          ${BANK_NAME}
+        </a>
       </div>
       <div class="panel-body">
         <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
